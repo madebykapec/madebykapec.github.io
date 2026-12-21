@@ -3,17 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06050c">
+<meta name="theme-color" content="#05080c">
 <title>madebykapec</title>
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+<meta name="description" content="madebykapec: software, automation and security tooling. Kapec fecit.">
+<link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cardo-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=11">
 </head>
 <body>
-<div class="floor" aria-hidden="true"><div class="grid"></div></div>
-<main class="hero">
-  <h1 class="brand" data-text="madebykapec">madebykapec</h1>
-  <img class="mark" src="assets/mark.svg" width="240" height="240" alt="The madebykapec emblem: a neon hexagon around a shield with a targeting reticle">
-  <p class="status"><span class="prompt">&gt;</span>work in progress<span class="cursor" aria-hidden="true"></span></p>
+<div class="bg" aria-hidden="true">
+  <video class="bg__video" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1">
+    <source src="assets/bg/hero-tall.mp4?v=11" type="video/mp4" media="(max-aspect-ratio: 4/5)">
+    <source src="assets/bg/hero-ultra.mp4?v=11" type="video/mp4" media="(min-aspect-ratio: 21/10)">
+    <source src="assets/bg/hero-wide.mp4?v=11" type="video/mp4">
+  </video>
+</div>
+
+<div class="masthead">
+<header class="nav wrap">
+  <a class="logo" href="./" aria-label="madebykapec home"><img class="logo__mark" src="assets/mark.svg?v=11" width="64" height="64" alt=""><span class="logo__text">madebykapec</span></a>
+  <nav aria-label="Main">
+    <ul class="nav__list">
+      <li class="nav__item nav__item--optional"><a class="nav__link" href="#disciplines">Disciplines</a></li>
+      <li class="nav__item"><a class="btn btn--small" href="https://github.com/madebykapec"><span class="btn__label">GitHub</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a></li>
+    </ul>
+  </nav>
+</header>
+</div>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero__inner">
+      <p class="kicker"><span class="kicker__diamond" aria-hidden="true"></span>Kapec · fecit <span class="kicker__sep">//</span> MMXXVI</p>
+      <h1 class="brand" data-text="madebykapec">madebykapec</h1>
+      <div class="runeline" aria-hidden="true">
+        <svg class="runeline__runes" viewBox="0 0 128 24"><g fill="none" stroke="#c8fbff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.88 6.24 L9.12 12 L14.88 17.76 M34.76 21 L34.76 3 M34.76 3 L41.96 8.04 M34.76 8.4 L41.96 13.44 M60.4 21 L60.4 3 M60.4 3 L64.72 8.04 L68.68 3.72 M60.4 21 L64.72 15.96 L68.68 20.28 M85.5 21 L85.5 3 M94.5 21 L94.5 3 M85.5 3 L90 8.4 L94.5 3 M118.88 6.24 L113.12 12 L118.88 17.76"/></g><g fill="#46e6ff"><circle cx="25" cy="12" r="1.4"/><circle cx="51" cy="12" r="1.4"/><circle cx="77" cy="12" r="1.4"/><circle cx="103" cy="12" r="1.4"/></g></svg>
+        <span class="runeline__rule"></span>
+      </div>
+      <p class="lede">Software, automation and security tooling, built with <em>Roman discipline</em>, <strong>Norse grit</strong> and a lot of neon.</p>
+      <p class="status"><span class="status__prompt">&gt;</span>work in progress<span class="status__cursor" aria-hidden="true"></span></p>
+      <a class="btn btn--large" href="https://github.com/madebykapec"><span class="btn__label">View the forge on GitHub</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1.8 17.1 5.9v8.2L10 18.2 2.9 14.1V5.9Z" stroke-width="1.4"/><path d="M7 13 13 7M8.4 7H13v4.6"/></svg></span></a>
+    </div>
+  </section>
+
+  <section class="pillars wrap" id="disciplines" aria-labelledby="disciplines-title">
+    <h2 class="section-title" id="disciplines-title">Disciplines</h2>
+    <div class="grid-3">
+      <article class="card">
+        <div class="card__top">
+          <span class="card__num">I</span>
+          <span class="sigil">Kaun · craft<svg class="sigil__icon" viewBox="0 0 48 48" aria-hidden="true"><polygon class="sigil__hex" points="24,2 43.05,13 43.05,35 24,46 4.95,35 4.95,13"/><path class="sigil__glyph" d="M27.52 16.96 L20.48 24 L27.52 31.04"/></svg></span>
+        </div>
+        <h3 class="card__title">Software</h3>
+        <p class="card__text">Apps, services and tools, engineered to last like a Roman road.</p>
+      </article>
+      <article class="card">
+        <div class="card__top">
+          <span class="card__num">II</span>
+          <span class="sigil">Raido · journey<svg class="sigil__icon" viewBox="0 0 48 48" aria-hidden="true"><polygon class="sigil__hex" points="24,2 43.05,13 43.05,35 24,46 4.95,35 4.95,13"/><path class="sigil__glyph" d="M19.6 35 L19.6 13 M19.6 13 L28.4 18.5 L19.6 24 L28.84 35"/></svg></span>
+        </div>
+        <h3 class="card__title">Automation</h3>
+        <p class="card__text">Workflows and home automation that keep running while you sleep.</p>
+      </article>
+      <article class="card">
+        <div class="card__top">
+          <span class="card__num">III</span>
+          <span class="sigil">Thurs · defence<svg class="sigil__icon" viewBox="0 0 48 48" aria-hidden="true"><polygon class="sigil__hex" points="24,2 43.05,13 43.05,35 24,46 4.95,35 4.95,13"/><path class="sigil__glyph" d="M20.04 35 L20.04 13 M20.04 18.28 L28.4 24 L20.04 29.72"/></svg></span>
+        </div>
+        <h3 class="card__title">Security</h3>
+        <p class="card__text">Detection engineering and defensive tooling. Huginn and Muninn, on watch.</p>
+      </article>
+    </div>
+  </section>
 </main>
+
+<footer class="hud wrap">
+  <span>Sys // Yggdrasil node IX</span>
+  <span>Roma &harr; Asgard</span>
+  <span class="hud__status">Online</span>
+  <span class="hud__copyright">&copy; MMXXVI madebykapec</span>
+</footer>
 </body>
 </html>

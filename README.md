@@ -1,18 +1,18 @@
 # madebykapec.github.io
 
-The GitHub Pages user site of the madebykapec account: the madebykapec brand site (a work in progress) and the sub site of the personal Google OAuth app "madebykapec backup".
+My brand site, madebykapec. It's still a work in progress. Plain HTML and CSS on GitHub Pages: no scripts, and everything the pages load comes from this repo.
 
-Google requires a home page and a privacy policy on an authorized domain before an external OAuth app can be switched to production. In Testing mode its logins expire after 7 days.
+The look is called Imperium Borealis: Roman gold, Norse ice and a bit of neon over a field of hexagons. [DESIGN.md](DESIGN.md) explains it in detail, if you want to build another page with it or take it somewhere else.
 
-- `index.html`: the brand site's home page (work in progress): the name, the emblem, a status line.
-- `assets/site.css`: the shared style (dark neon theme; animations off under `prefers-reduced-motion`).
-- `assets/mark.svg`: the emblem (a shield with a targeting reticle in a neon hexagon), also the favicon.
-- `assets/mark-k.svg`: the earlier emblem (a circuit-trace K). To go back to it, copy it over `mark.svg`; the whole site as it was is the tag `emblem-k`.
-- `backup/index.html`: the app's home page (Branding: Application home page, `https://madebykapec.github.io/backup/`).
-- `backup/privacy.html`: the app's privacy policy (Branding: Application privacy policy link, `https://madebykapec.github.io/backup/privacy.html`).
+## What's where
 
-**Change:** edit the HTML, commit, push to `main`; GitHub Pages redeploys in about a minute. If the two backup URLs change, update the Branding page in the Google Cloud console too.
+- `index.html`: the home page. The tagline and the card texts are placeholders for now.
+- `assets/site.css`: all the styles.
+- `assets/bg/`: the background. An 18-second loop in three crops (wide screens, ultrawide screens, phones), plus still frames for when the video can't play.
+- `assets/mark.svg` and `assets/favicon.svg`: the emblem, and its simple version for the browser tab. `assets/mark-k.svg` is the older circuit K emblem. The tag `emblem-k` is the site as it looked back then, and commit `96bc60b` is the neon design that came before this one.
+- `assets/fonts/`: Cardo, under the SIL Open Font License (`OFL.txt`).
+- `backup/`: the home page and privacy policy of a small personal app. Please keep these two addresses as they are, they're linked from outside the site.
+- `tools/hexfield/`: how the background and the emblem are made (`render.sh`, `hexfield2.c`, `emblem.py`).
+- `tools/vrt/`: a quick before-and-after screenshot check for style changes.
 
-**Undo:** the OAuth app needs the two backup URLs while it is in production. To remove them, first move the app back to Testing or delete the Google Cloud project.
-
-Static HTML, no scripts, no external resources.
+To change something, edit it, commit and push to `main`. GitHub Pages picks it up in about a minute.
