@@ -6,7 +6,7 @@ The code is the real reference. Colours and components live in `assets/site.css`
 
 Older looks: the neon synthwave design is commit `96bc60b`, and the circuit K emblem is the tag `emblem-k`.
 
-Version 3.0, 21 December 2026.
+Version 3.1, 22 December 2026.
 
 Quick links:
 
@@ -229,22 +229,30 @@ The scanlines (`body::after`) don't move. With `prefers-reduced-motion: reduce`,
 
 ## 8. The emblem
 
-`assets/mark.svg` (viewBox 240) is the full emblem. Give it at least 48 px on desktop screens. At 40 px on a 1x screen its fine lines are thinner than a pixel and blur together; on 2x and 3x screens 34 px is fine. The header shows it at 64 px with 10 px of space above and below (52 px with 8 px on phones and phones held sideways). The breadcrumb bar on the text pages uses 48 px with 12 px around it, and 34 px on phones. `assets/favicon.svg` is the simplified version for the browser tab and anything under 32 px.
+The emblem comes in three files, all with viewBox 240:
 
-Both files are generated, so edit the script rather than the SVGs: `python3 tools/hexfield/emblem.py assets`. For another name, change `SHIELD_WORD` at the top of `emblem.py` (rune names from 5.1) and run it again.
+- `assets/mark.svg`, the full emblem, for 2x and 3x screens.
+- `assets/mark-1x.svg`, the same drawing for ordinary screens, up to 1.5x (desktop monitors, and laptops set to 125% or 150%). On a 1x screen the header's 64 px are only 64 real pixels, so this copy has one tight glow instead of a doubled one, lines about 50% heavier and a fainter dashed hexagon. The hexagon is 1.5% larger, so its upright sides land on whole pixels at 64 and 48 px, and the crosshair arms are wide enough to fill the two pixels they straddle. Never use it on its own: it only looks right small, on those screens.
+- `assets/favicon.svg`, the simplified version for the browser tab and anything under 32 px.
+
+Pages load the emblem with `srcset`, so each screen picks its file and no script is needed: `src="mark-1x.svg" srcset="mark-1x.svg 1.5x, mark.svg 2x"` (the full tags are in 13). Browsers count `src` as the 1x choice, so it has to be the small copy too; with the `1.5x` they use it up to 1.5x, and from about 1.75x they take the full one.
+
+Give it at least 48 px on desktop screens; on 2x and 3x screens 34 px is fine. The header shows it at 64 px with 10 px of space above and below (52 px with 8 px on phones and phones held sideways). The breadcrumb bar on the text pages uses 48 px with 12 px around it, and 34 px on phones.
+
+All three files are generated, so edit the script rather than the SVGs: `python3 tools/hexfield/emblem.py assets`. The two sets of line weights are `FULL` and `SMALL` at the top of `emblem.py`. For another name, change `SHIELD_WORD` (rune names from 5.1) and run it again.
 
 From the outside in:
 
 1. A pointy-top hexagon in a gold gradient, stroke 3, with gold nodes at its six corners.
-2. A dashed ice hexagon inside it, at 40% opacity.
-3. A gold laurel wreath, open at the top, with a crimson ribbon where the branches meet.
+2. A dashed ice hexagon inside it, at 40% opacity, with nine dashes per side and a dash centred on every corner.
+3. A gold laurel wreath, open at the top, with a crimson ribbon where the branches meet. The outer leaves stay inside the dashed hexagon.
 4. A gold four-point North Star in the opening of the laurel.
-5. A Norse round shield: an ice rim (stroke 4) and an inner ring, with the name in runes (`SHIELD_WORD`) between them, upright towards the outside and separated by dots.
+5. A Norse round shield: an ice rim (stroke 4) and an inner ring, with the name in runes (`SHIELD_WORD`, 13 units tall, stroke 2.2) between them, upright towards the outside and separated by dots.
 6. In the middle, an ice targeting reticle with four ticks, a crimson boss ring and a gold centre.
 
 All strokes have round caps and joins, and everything uses the `#glow` filter.
 
-In December 2026 I tried simpler small versions and a cleaned-up variant (upright runes, a crimson diamond instead of the ribbon, a solid inner hexagon) and decided against them. The emblem stays as it is; it just needs enough room.
+In December 2026 I tried simpler small versions and a cleaned-up variant (upright runes, a crimson diamond instead of the ribbon, a solid inner hexagon) and decided against them. The emblem stays as it is; it needs enough room, and a tuned copy for ordinary screens. Later the runes grew so they read as runes on a phone, and a ribbon with notched tails was tried and left out.
 
 ## 9. The background
 
@@ -471,7 +479,7 @@ The snippets use root-relative URLs (`/assets/…`) and `?v=N`. Replace `N` with
 
 <div class="masthead">
 <header class="nav wrap">
-  <a class="logo" href="/" aria-label="name home"><img class="logo__mark" src="/assets/mark.svg?v=N" width="64" height="64" alt=""><span class="logo__text">name</span></a>
+  <a class="logo" href="/" aria-label="name home"><img class="logo__mark" src="/assets/mark-1x.svg?v=N" srcset="/assets/mark-1x.svg?v=N 1.5x, /assets/mark.svg?v=N 2x" width="64" height="64" alt=""><span class="logo__text">name</span></a>
   <nav aria-label="Main">
     <ul class="nav__list">
       <li class="nav__item nav__item--optional"><a class="nav__link" href="#section">Section</a></li>
@@ -530,7 +538,7 @@ The snippets use root-relative URLs (`/assets/…`) and `?v=N`. Replace `N` with
 <body>
 <div class="bg bg--dim" aria-hidden="true"><div class="bg__veil"></div></div>
 <header class="crumbs">
-  <img class="crumbs__mark" src="/assets/mark.svg?v=N" width="48" height="48" alt="">
+  <img class="crumbs__mark" src="/assets/mark-1x.svg?v=N" srcset="/assets/mark-1x.svg?v=N 1.5x, /assets/mark.svg?v=N 2x" width="48" height="48" alt="">
   <a class="crumbs__link" href="/">name</a><span class="crumbs__sep">/</span><span class="crumbs__here">page</span>
 </header>
 <main class="reading">
@@ -588,7 +596,7 @@ For a new home-style page, start from 13.1 and copy the hero content from `index
 | Wordmark | `.logo__text`, `.brand` text **and** its `data-text`, `.hud__copyright`, the logo's `aria-label` | the new name, in lowercase (the CSS uppercases it) |
 | Inscription | `.kicker` | `<Name> · fecit // <year in numerals>` |
 | Name in runes | `.runeline__runes` | `python3 tools/hexfield/emblem.py runeline <runes…>` (5.1) |
-| Emblem and favicon | `assets/mark.svg`, `assets/favicon.svg` | set `SHIELD_WORD` in `emblem.py`, then `python3 tools/hexfield/emblem.py assets` |
+| Emblem and favicon | `assets/mark.svg`, `assets/mark-1x.svg`, `assets/favicon.svg` | set `SHIELD_WORD` in `emblem.py`, then `python3 tools/hexfield/emblem.py assets` |
 | Card runes | `.sigil__glyph` | `python3 tools/hexfield/emblem.py rune <name>` |
 | Cards | `.card` | your sections, numbered I, II, III |
 | HUD lines | `.hud` | fictional lines in the same voice (5.4) |
@@ -612,13 +620,13 @@ For a new home-style page, start from 13.1 and copy the hero content from `index
 | The gold title is clipped | `background-clip: text` on a box narrower than the text | `width: fit-content` and `white-space: nowrap` |
 | Runes show as boxes on some devices | the Runic block is missing from many fonts | runes are always drawn as strokes |
 | A new deploy shows the old stylesheet or poster | browsers keep files for 10 minutes | `?v=N` on every asset (14.4) |
-| The emblem looks muddy in the header | the full emblem at 40 px on a 1x screen: most of its lines are thinner than a pixel | at least 48 px on desktop; the header shows it at 64 px |
+| The emblem looks muddy in the header | on a 1x screen the full emblem's lines are thinner than a pixel, and its doubled glow turns into haze | at least 48 px on desktop, and `srcset` with `mark-1x.svg` for screens up to 1.5x (8) |
 | The emblem touched the bar's edges | it filled the bar from edge to edge (negative margins) | let the bar grow and keep its own padding around the emblem; the band's height lives in `--band`, so the hero follows it |
 | A bigger logo pushed the GitHub button out of the bar on 390 px phones, and wrapped the breadcrumbs at 365 to 429 px | the header and breadcrumb bars have little spare width on phones | after any header change, sweep every width from 320 to 1920 px for overflow and wrapping, not only the usual sizes |
 
 ### 14.4 Cache
 
-GitHub Pages lets browsers keep files for 10 minutes, so a returning visitor can get new HTML with an old stylesheet. That's why every asset URL carries one shared version number, now **`?v=11`**: `site.css`, `mark.svg` and `favicon.svg` in every page, the videos in the HTML, and the posters and stills inside `site.css`.
+GitHub Pages lets browsers keep files for 10 minutes, so a returning visitor can get new HTML with an old stylesheet. That's why every asset URL carries one shared version number, now **`?v=12`**: `site.css`, `mark.svg`, `mark-1x.svg` and `favicon.svg` in every page, the videos in the HTML, and the posters and stills inside `site.css`.
 
 When any of them changes in a way visitors would notice, raise the number everywhere: every page and the image URLs in `site.css`. A change that only touches comments doesn't need a new number.
 
@@ -643,6 +651,7 @@ When any of them changes in a way visitors would notice, raise the number everyw
 
 | Version | Date | Change |
 |---|---|---|
+| 3.1 | 2026-12-22 | The emblem's runes are bigger and bolder, the lowest laurel leaves stay inside the dashed hexagon, and the dashes meet every corner. A tuned copy, `mark-1x.svg`, keeps it sharp on ordinary screens up to 1.5x. `?v=12`. |
 | 3.0 | 2026-12-21 | Rewritten in plainer language, with quick links at the top. |
 | 2.3 | 2026-12-21 | Rule 8: the repo is public, so nothing personal or exploitable goes in. |
 | 2.2 | 2026-12-21 | More room around the emblem: the header bar grows to 86 px (70 px on phones). The band's height is the `--band` token now, and phones held sideways get the compact header. `?v=11`. |

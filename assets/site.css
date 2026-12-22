@@ -154,19 +154,19 @@
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    background: var(--bg) url("bg/poster-wide.webp?v=11") center / cover no-repeat;
+    background: var(--bg) url("bg/poster-wide.webp?v=12") center / cover no-repeat;
   }
   /* portrait: the box takes the video's own shape (1080x1920), capped by the screen height */
   @media (max-aspect-ratio: 4/5) {
     .bg {
       height: min(177.78vw, 100vh);
       min-height: 0;
-      background-image: url("bg/poster-tall.webp?v=11");
+      background-image: url("bg/poster-tall.webp?v=12");
     }
   }
   /* ultrawide windows (wider than 2.1:1) get their own 2.4:1 render, so the field isn't cropped to a strip */
   @media (min-aspect-ratio: 21/10) {
-    .bg { background-image: url("bg/poster-ultra.webp?v=11"); }
+    .bg { background-image: url("bg/poster-ultra.webp?v=12"); }
   }
   .bg__video {
     position: absolute;
@@ -207,25 +207,25 @@
   }
 
   /* text pages: the risen still, quieter, behind the reading column */
-  .bg--dim { background-image: url("bg/still-wide.webp?v=11"); }
+  .bg--dim { background-image: url("bg/still-wide.webp?v=12"); }
   @media (max-aspect-ratio: 4/5) {
-    .bg--dim { background-image: url("bg/still-tall.webp?v=11"); }
+    .bg--dim { background-image: url("bg/still-tall.webp?v=12"); }
   }
   @media (min-aspect-ratio: 21/10) {
-    .bg--dim { background-image: url("bg/still-ultra.webp?v=11"); }
+    .bg--dim { background-image: url("bg/still-ultra.webp?v=12"); }
   }
   .bg__veil { position: absolute; inset: 0; z-index: 4; background: var(--bg); opacity: 0.62; }
 
   /* reduced motion: no video, the risen still instead */
   @media (prefers-reduced-motion: reduce) {
     .bg__video { display: none; }
-    .bg { background-image: url("bg/still-wide.webp?v=11"); }
+    .bg { background-image: url("bg/still-wide.webp?v=12"); }
   }
   @media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 4/5) {
-    .bg { background-image: url("bg/still-tall.webp?v=11"); }
+    .bg { background-image: url("bg/still-tall.webp?v=12"); }
   }
   @media (prefers-reduced-motion: reduce) and (min-aspect-ratio: 21/10) {
-    .bg { background-image: url("bg/still-ultra.webp?v=11"); }
+    .bg { background-image: url("bg/still-ultra.webp?v=12"); }
   }
 
   /* ---------------------------------------------------------------- */
